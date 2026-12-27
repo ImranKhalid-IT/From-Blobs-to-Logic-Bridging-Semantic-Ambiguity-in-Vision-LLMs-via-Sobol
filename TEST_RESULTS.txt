@@ -1,0 +1,15 @@
+Validation performed in the ChatGPT working environment:
+
+- Python syntax compilation: passed for all files under src/ and scripts/.
+- Unit and smoke tests: 5 passed.
+- Tested: Saltelli design shape for N_base=64,K=6 (512 rows); binary coding;
+  K-means concept maps; relative-support mask gate; zero-variance Jansen case;
+  localization IoU; full synthetic end-to-end pipeline.
+
+Not executed in this environment:
+- Real COCO/VOC/BDD100K runs (dataset files were not supplied).
+- Real Ultralytics, Faster R-CNN, or DETR inference (model weights and optional
+  libraries were not installed/downloaded here).
+- Hosted GPT-4V/OpenAI or local LLaVA generation.
+- Reproduction of reported table values (raw evaluation manifests and labels
+  were not supplied).

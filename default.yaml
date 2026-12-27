@@ -1,0 +1,60 @@
+project:
+  seed: 42
+  output_dir: outputs
+  device: auto
+
+method:
+  n_concepts: 6
+  kmeans_n_init: 10
+  kmeans_max_iter: 300
+  feature_layer_index: -2
+  instance_mask_threshold: 0.5
+  segmentation_box_iou_threshold: 0.5
+  relative_support_threshold: 0.02
+  sobol_base_n: 64
+  sobol_threshold: 0.06
+  sobol_binary_threshold: 0.5
+  blur_sigma: 11.0
+  target_match_iou: 0.5
+  heatmap_alpha: 0.4
+  heatmap_colormap: JET
+  epsilon: 1.0e-8
+  batch_size: 64
+  insertion_deletion_steps: 20
+  localization_threshold: 0.5
+  otsu_empty_fallback: bbox
+
+models:
+  yolo_v8n:
+    backend: ultralytics
+    weights: yolov8n.pt
+    imgsz: 640
+    conf: 0.001
+    feature_layer_index: -2
+    batch_size: 64
+  yolo_v5s:
+    backend: ultralytics
+    weights: yolov5su.pt
+    imgsz: 640
+    conf: 0.001
+    feature_layer_index: -2
+    batch_size: 64
+  faster_rcnn:
+    backend: torchvision_fasterrcnn
+    weights: DEFAULT
+    batch_size: 16
+  detr:
+    backend: hf_detr
+    weights: facebook/detr-resnet-50
+    batch_size: 16
+  segmenter:
+    backend: ultralytics_segmentation
+    weights: yolov8n-seg.pt
+    imgsz: 640
+    conf: 0.001
+
+vlm:
+  provider: none  # none | openai | llava
+  model: gpt-4o
+  temperature: 0.0
+  max_new_tokens: 256
